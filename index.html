@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Hope 💖</title>
+<style>
+:root{
+  --bg1:#ff9a9e; --bg2:#fad0c4; --accent:#ff4d6d; --dark:#333;
+}
+*{box-sizing:border-box;}
+html,body{
+  margin:0; padding:0; height:100%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color:#fff;
+}
+.container{
+  min-height:100svh; /* better on mobile */
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:24px;
+}
+h1{font-size: clamp(26px, 6vw, 34px); margin: 0 0 10px;}
+p{font-size: clamp(16px, 4.5vw, 18px); margin: 6px 0; opacity:.95}
+button{
+  padding:14px 18px; margin:10px; font-size:18px;
+  border:none; border-radius:14px; cursor:pointer;
+  min-width:120px; box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+button:active{transform: scale(.96);}
+#yes{ background: var(--accent); color:#fff; }
+#no{ background:#444; color:#fff; position:fixed; left:60%; top:65%; }
+.hidden{ display:none; }/* subtle fade */ .fade{ animation: fade .45s ease; } @keyframes fade{ from{opacity:0; transform: translateY(8px);} to{opacity:1; transform:none;} }
+
+/* floating hearts */ .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; } .heart{ position:absolute; bottom:-20px; width:10px; height:10px; background:#fff; transform: rotate(45deg); opacity:.8; animation: rise 6s linear infinite; } .heart::before,.heart::after{ content:""; position:absolute; width:10px; height:10px; background:#fff; border-radius:50%; } .heart::before{ left:-5px; } .heart::after{ top:-5px; } @keyframes rise{ to{ transform: translateY(-110vh) rotate(45deg); opacity:0; } }
+
+/* safe area for notches */ @supports(padding:max(0px)){ .container{ padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right)); } } </style>
+
+</head>
+<body><div id="page1" class="container fade">
+  <h1>Hey Hope 💖</h1>
+  <p>I made something for you 👀</p>
+  <button onclick="nextPage()">Tap here</button>
+</div><div id="page2" class="container hidden">
+  <h1>Hope… do you love me? 💖😌</h1>
+  <div>
+    <button id="yes" onclick="showLove()">YES 😍</button>
+    <button id="no">NO 😏</button>
+  </div>
+  <p id="funText"></p>
+</div><div id="page3" class="container hidden">
+  <div class="hearts" id="hearts"></div>
+  <h1>I knew it Hope 💖</h1>
+  <p>You make my normal days better…</p>
+  <p>Talking to you is my favorite part 💫</p>
+  <p>I just wanted to make you smile 😊</p>
+  <h3>If you are smiling… mission complete 💖</h3>
+</div><script>
+function nextPage(){
+  document.getElementById('page1').classList.add('hidden');
+  const p2 = document.getElementById('page2');
+  p2.classList.remove('hidden'); p2.classList.add('fade');
+}
+function showLove(){
+  document.getElementById('page2').classList.add('hidden');
+  const p3 = document.getElementById('page3');
+  p3.classList.remove('hidden'); p3.classList.add('fade');
+  startHearts();
+}
+
+const noBtn = document.getElementById('no');
+const funText = document.getElementById('funText');
+const texts = [
+  "Ayy 👀 what are you doing",
+  "Think again 😌",
+  "No option disabled 😂",
+  "System error 💀"
+];
+
+function moveNo(){
+  const pad = 20;
+  const btnW = noBtn.offsetWidth || 120;
+  const btnH = noBtn.offsetHeight || 44;
+  const maxX = window.innerWidth - btnW - pad;
+  const maxY = window.innerHeight - btnH - pad;
+  const x = Math.max(pad, Math.random() * maxX);
+  const y = Math.max(pad, Math.random() * maxY);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+  funText.textContent = texts[Math.floor(Math.random()*texts.length)];
+}
+
+// Desktop hover
+noBtn.addEventListener('mouseover', moveNo);
+// Mobile touch
+noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); moveNo(); }, {passive:false});
+
+// hearts
+function startHearts(){
+  const wrap = document.getElementById('hearts');
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.animationDelay = (Math.random()*3)+'s';
+    h.style.opacity = 0.6 + Math.random()*0.4;
+    wrap.appendChild(h);
+  }
+}
+</script></body>
+</html>
